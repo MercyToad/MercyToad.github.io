@@ -1,7 +1,7 @@
 let input = document.querySelector("input");
 let buttons = document.querySelectorAll(".key");
 let entBtn = document.querySelector(".enter");
-let restBtn = document.querySelector(".reset");
+let restBtn = document.querySelector(".restart");
 let message = document.querySelector(".message");
 let digits = '';
 
@@ -16,38 +16,44 @@ buttons.forEach((button) => {
   });
 });
 
+
+/* Move buttons */
+function countGrid(template) {
+    return template.split(" ").filter(Boolean).length;
+}
+
 function shuffle(list) {
     for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [list[i].textContent, list[j].textContent] = [list[j].textContent, list[i].textContent];
+        [list[i], list[j]] = [list[j], list[i]];
     }
     return list;
 }
 
-function movebuttons() {
+function moveButtons() {
     let style = getComputedStyle(document.querySelector(".keypad"));
-    let cols = countColumns(style.gridTemplateColumns);
-    let rows = countRows(style.gridTemplateRows);
+    let cols = countGrid(style.gridTemplateColumns);
+    let rows = countGrid(style.gridTemplateRows);
 
     let cells = [];
-    for (let r = 1; r <= rows; r++) {
-        for (let c = 1; c <= cols; c++) {
-            cells.push({ col: c, row: r });
+    for (let i = 1; i <= rows; i++) {
+        for (let j = 1; j <= cols; j++) {
+            cells.push({ col: j, row: i });
         }   
     }
     shuffle(cells);
 
-    buttons.forEach((button, index) => {
-        button.style.gridColumn = cells[index].col;
-        button.style.gridRow = cells[index].row;
+    buttons.forEach((button, i) => {
+        button.style.gridColumn = cells[i].col;
+        button.style.gridRow = cells[i].row;
     });
 }
 
 let time = null;
 
 function startTimer() {
-    movebuttons();
-    time = setInterval(startTimer, 1000);
+    moveButtons();
+    time = setInterval(moveButtons, 1000);
 }
 
 function stopTimer() {
