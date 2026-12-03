@@ -53,7 +53,7 @@ let time = null;
 
 function startTimer() {
     moveButtons();
-    time = setInterval(moveButtons, 1000);
+    time = setInterval(moveButtons, 1250);
 }
 
 function stopTimer() {
